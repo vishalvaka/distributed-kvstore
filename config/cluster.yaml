@@ -1,0 +1,67 @@
+# Distributed KV Store Cluster Configuration
+
+cluster:
+  nodes:
+    - id: 1
+      host: localhost
+      port: 5001
+    - id: 2
+      host: localhost
+      port: 5002
+    - id: 3
+      host: localhost
+      port: 5003
+
+raft:
+  # Election timeout range in milliseconds
+  election_timeout_min_ms: 150
+  election_timeout_max_ms: 300
+  
+  # Heartbeat interval in milliseconds
+  heartbeat_interval_ms: 50
+  
+  # Maximum entries per AppendEntries RPC
+  max_entries_per_append: 100
+  
+  # Snapshot every N entries
+  snapshot_interval: 10000
+
+storage:
+  # Write-ahead log directory
+  wal_dir: ./data/wal
+  
+  # Snapshot directory
+  snapshot_dir: ./data/snapshots
+  
+  # Cache size in megabytes
+  cache_size_mb: 256
+  
+  # Maximum WAL size before rotation
+  max_wal_size_mb: 1024
+  
+  # Enable fsync for durability
+  fsync_enabled: true
+
+network:
+  # Maximum concurrent connections
+  max_connections: 1000
+  
+  # Buffer size for network I/O
+  buffer_size: 65536
+  
+  # Connection timeout in milliseconds
+  connect_timeout_ms: 3000
+  
+  # Read timeout in milliseconds
+  read_timeout_ms: 5000
+  
+  # Write timeout in milliseconds
+  write_timeout_ms: 5000
+
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, FATAL
+  level: INFO
+  
+  # Log file path (empty for console only)
+  file: ./logs/kvstore.log
+
